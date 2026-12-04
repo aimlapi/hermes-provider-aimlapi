@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in the AI/ML API plugin for Hermes does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste API keys or full config files. Security issues go to help@aimlapi.com, see SECURITY.md.
+  - type: input
+    id: plugin_version
+    attributes:
+      label: Plugin version
+      placeholder: "1.1.1"
+    validations:
+      required: true
+  - type: input
+    id: hermes_version
+    attributes:
+      label: Hermes version
+      description: Output of `hermes --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sign-up / setup in `hermes model`
+        - Model list / picker
+        - Chat requests / streaming
+        - Optional MCP tools
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      render: shell

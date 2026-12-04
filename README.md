@@ -1,17 +1,29 @@
-# hermes-provider-aimlapi
+# AI/ML API for Hermes Agent
 
-[aimlapi.com](https://aimlapi.com) model-provider plugin for
-[Hermes Agent](https://github.com/NousResearch/hermes-agent), maintained by aimlapi.com.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Hermes Plugin](https://img.shields.io/badge/Hermes-plugin-8A2BE2)](https://hermes-agent.nousresearch.com/marketplace)
+[![Latest release](https://img.shields.io/github/v/release/aimlapi/hermes-provider-aimlapi)](https://github.com/aimlapi/hermes-provider-aimlapi/releases/latest)
+[![CI](https://github.com/aimlapi/hermes-provider-aimlapi/actions/workflows/ci.yml/badge.svg)](https://github.com/aimlapi/hermes-provider-aimlapi/actions/workflows/ci.yml)
+[![Hermes >= 0.22.0](https://img.shields.io/badge/Hermes-%3E%3D%200.22.0-8A2BE2)](https://docs.aimlapi.com/integrations/hermes)
+[![Python](https://img.shields.io/badge/python-stdlib%20only-lightgrey)](#development)
+[![Models](https://img.shields.io/badge/models-1%2C500%2B-orange)](https://aimlapi.com/models)
 
-AI/ML API provides access to **10,000+ models and MCP tools** through one account.
-The plugin registers `aimlapi` as an OpenAI-compatible chat provider at
-`https://api.aimlapi.com/v1`, with models from OpenAI, Anthropic, Google,
-DeepSeek, Qwen, Moonshot, xAI and others. Its optional MCP connection adds
-model discovery, media generation and the AI/ML API Toolbox; the combined
-count covers models and tools, not chat models alone.
-Credential resolution, the `/model` picker, `hermes doctor` and `--provider`
-auto-wire from the Hermes provider registry. The plugin touches no Hermes core
-files.
+**One API key, 1,500+ AI models, and 3,000+ optional MCP tools for web search, page scraping, SEO data (Ahrefs, DataForSEO) and social data, all inside [Hermes Agent](https://hermes-agent.nousresearch.com).**
+
+Official [AI/ML API](https://aimlapi.com) provider plugin for Hermes Agent, maintained by aimlapi.com. It adds `aimlapi` as a model provider over an OpenAI-compatible endpoint, so you can switch between GPT, Claude, Gemini, DeepSeek, Qwen, Grok, Kimi and more without changing keys or code, and with one extra step it gives your agent web search, page scraping and SEO tools through the AI/ML API MCP server. It touches no Hermes core files and has no dependencies beyond the Python standard library.
+
+```bash
+hermes plugins install aimlapi
+hermes model    # pick aimlapi.com, paste your key from https://aimlapi.com/app/keys
+```
+
+## Why use it
+
+- **One key for everything.** 1,500+ chat, reasoning, vision, image, video, audio, embeddings and OCR models from OpenAI, Anthropic, Google, DeepSeek, Qwen, Moonshot, xAI and others, plus 3,000+ ready-made tools: web search, page scraping, SEO data (Ahrefs, DataForSEO), social media data, company data and maps.
+- **Guided setup in `hermes model`.** Paste a key, or create an account and top up from the same step (payment opens on the aimlapi.com / Stripe checkout page in your browser).
+- **Always-current model list.** The picker reads the live catalog and shows tool-capable chat models, with a curated fallback if the API is unreachable.
+- **3,000+ optional MCP tools (off by default).** Web search, page scraping and content extraction, SEO data (Ahrefs keyword research, backlinks and Domain Rating; DataForSEO backlinks and on-page checks), social media data, company data and maps, through the AI/ML API Toolbox.
+- **Safe by default.** No shell commands, no background processes, no self-update. You only pay for tool runs (searching and inspecting tools is free), and billed MCP calls ask before they run.
 
 ## Install
 
@@ -19,7 +31,10 @@ files.
 hermes plugins install aimlapi
 ```
 
-Or drop it in by hand (works on any build with model-provider plugins):
+<details>
+<summary>Other ways to install</summary>
+
+Manual:
 
 ```bash
 git clone https://github.com/aimlapi/hermes-provider-aimlapi.git
@@ -27,63 +42,48 @@ mkdir -p ~/.hermes/plugins/model-providers
 cp -r hermes-provider-aimlapi/aimlapi ~/.hermes/plugins/model-providers/aimlapi
 ```
 
-Or as a pip entry point (`pip install git+https://github.com/aimlapi/hermes-provider-aimlapi.git`,
-then `hermes plugins enable aimlapi`).
-
-## Set up
+pip:
 
 ```bash
-hermes model        # pick aimlapi.com
+pip install git+https://github.com/aimlapi/hermes-provider-aimlapi.git
+hermes plugins enable aimlapi
 ```
 
-On Hermes builds whose `ProviderProfile` has `model_setup_flow` (Hermes `main`
-today), the aimlapi.com step is guided:
+</details>
 
-1. **Already have a key?** Paste it; the plugin checks it against
-   `https://api.aimlapi.com/v2/billing` before saving.
-2. **New user?** Enter your email, choose a top-up amount ($20 minimum, $25 by
-   default) and whether to turn on auto top-up. Hermes opens the aimlapi.com /
-   Stripe checkout in your browser and waits for the payment (Ctrl+C cancels).
-   The issued key is saved, and aimlapi.com emails you a magic link to the
-   account dashboard.
-3. **Email already has an account?** aimlapi.com sends a 6-digit code instead;
-   after you enter it the plugin creates a key named "Hermes Agent".
+## Quick start
 
-If a saved key is found, the step first asks whether to keep it.
+1. Run `hermes model` and pick **aimlapi.com**.
+2. Paste your API key from [aimlapi.com/app/keys](https://aimlapi.com/app/keys), or follow the prompts to create an account.
+3. Choose a model and start chatting.
 
-The key is saved through Hermes (`AIMLAPI_API_KEY` in `~/.hermes/.env`). Then
-the model picker opens with the hottest models first, every other tool-capable
-chat model after them, and live input/output prices.
+Requires Hermes Agent 0.22.0 or newer (the [integration guide](https://docs.aimlapi.com/integrations/hermes) recommends 0.23.3+). No separate account or third-party key is needed for the tools.
 
-On builds without `model_setup_flow` (0.22.x releases), `hermes model` runs the
-generic API-key prompt instead. You can always set the key yourself:
+Prefer environment variables?
 
 ```bash
-export AIMLAPI_API_KEY=...   # get one at https://aimlapi.com/app/keys
+export AIMLAPI_API_KEY=...
 hermes --provider aimlapi --model anthropic/claude-sonnet-5
 ```
 
-The guided step needs an interactive terminal. Under cron, the messaging
-gateway or a redirected stdin it prints how to set `AIMLAPI_API_KEY` and stops.
+## What you get
 
-## aimlapi.com MCP server (optional, off by default)
+| Type | Examples of what you can run | Where it works |
+|---|---|---|
+| Chat and reasoning (1,000+) | GPT, Claude, Gemini, DeepSeek, Qwen, Grok, Kimi | Provider (always on) |
+| Image (140+) | Text-to-image, image editing | Via MCP tools |
+| Video (200+) | Text-to-video, image-to-video | Via MCP tools |
+| Audio (75+) | Text-to-speech, speech-to-text, music | Via MCP tools |
+| Embeddings and OCR | Search, RAG, document reading | Via MCP tools |
+| Agent Tools (3,000+) | Web search, page scraping, SEO data (Ahrefs, DataForSEO), social data, company data, maps | Via MCP tools |
 
-The aimlapi.com MCP server (`https://mcp.aimlapi.com/mcp`) gives the agent
-tools for model discovery, account balance and usage, image/video/audio
-generation, chat, embeddings, OCR and the aimlapi.com Toolbox
-(`tools_search` → `tools_inspect` → `tools_run`). Generation, chat and
-Toolbox runs are billed to your aimlapi.com balance, so the plugin never adds
-it on its own.
+Counts are from the live catalog as of December 2026 and grow over time. Full list: [aimlapi.com/models](https://aimlapi.com/models).
 
-At the end of the guided `hermes model` step (builds with
-`model_setup_flow`) the plugin asks:
+## Optional: MCP tools
 
-```text
-Add the aimlapi.com MCP server to Hermes? [y/N]
-```
+During `hermes model` you can choose to add the AI/ML API MCP server (`https://mcp.aimlapi.com/mcp`). It is **off by default**, is written to `config.yaml` only when you answer `y`, and is added with `trust: untrusted`, so billed calls prompt before running.
 
-Enter, `n`, Ctrl+C or a closed stdin all mean no. On `y` it adds this to your
-`config.yaml` (an existing `mcp_servers.aimlapi` entry is never changed):
+Prefer to configure it by hand? Add this to `~/.hermes/config.yaml`:
 
 ```yaml
 mcp_servers:
@@ -94,34 +94,60 @@ mcp_servers:
     trust: untrusted
 ```
 
-- `${AIMLAPI_API_KEY}` is resolved by Hermes when it connects, from your
-  Hermes `.env`; the key itself is not written to `config.yaml`.
-- `trust: untrusted` makes Hermes ask before every tool call the server does
-  not mark read-only (every billed call). Read-only tools such as `ping`,
-  `models_search` or `account_balance` run without a prompt.
-- If the aimlapi.com provider points anywhere other than
-  `https://api.aimlapi.com` (a proxy or gateway via `AIMLAPI_INFERENCE_URL`
-  or `model.base_url`), `AIMLAPI_API_KEY` may be that endpoint's key, so the
-  entry gets `auth: oauth` and no key; sign in with
-  `hermes mcp login aimlapi`.
-- With `AIMLAPI_ATTRIBUTION=1` at that moment the entry also carries the
-  attribution headers described below (`X-AIMLAPI-Source`,
-  `X-AIMLAPI-Partner-ID`, ...), only ever for the exact host `mcp.aimlapi.com`.
+Manage it with `hermes mcp list`, `hermes mcp test aimlapi` and `hermes mcp remove aimlapi`. With `trust: untrusted`, Hermes asks before every tool call the server does not mark read-only.
 
-The tools load in your next session (`hermes mcp list`, `hermes mcp test aimlapi`).
-To remove it: `hermes mcp remove aimlapi`.
+With it enabled, your agent can, for example:
 
-On builds without `model_setup_flow`, add the same block to `config.yaml` by
-hand (keep the `${AIMLAPI_API_KEY}` reference as written). Only do this when
-`AIMLAPI_API_KEY` is an aimlapi.com key; otherwise drop `headers` and use
-`auth: oauth`.
+| Ask Hermes to... | Tool family |
+|---|---|
+| "Search the web for the latest news about X" | Web search |
+| "Scrape this page and give me the text as Markdown" | Page scraping and extraction |
+| "Find keyword ideas for X with volume and difficulty" | SEO data (Ahrefs) |
+| "Show backlinks and Domain Rating for example.com" | SEO data (Ahrefs, DataForSEO) |
+| "Who are the organic competitors of example.com?" | SEO data (Ahrefs) |
+| "Find recent posts about X on Reddit and TikTok" | Social data |
+| "Generate an image / short video of ..." | Image and video generation |
+| "Transcribe this audio file" | Speech-to-text |
+| "What is my balance and usage?" | Account tools (free) |
+| "Find the cheapest model that can do X" | Model discovery (free) |
 
-## Models
+Free tools: `ping`, `account_balance`, `account_usage`, `models_list`, `models_search`, `model_get`, `models_compare`, `models_find_best`, `tools_search`, `tools_inspect`, `tools_run_status`, `job_status`, `job_result`.
 
-The picker reads `https://api.aimlapi.com/v1/models?include=capabilities,pricing`
-(no key needed) and keeps chat models that support tool calling, plus the
-models aimlapi.com marks as hottest. When the catalog is unreachable a curated
-fallback list is shown. Auxiliary tasks default to `anthropic/claude-sonnet-5`.
+## Example prompts
+
+- "Use Claude to review this diff, then ask DeepSeek for a second opinion."
+- "Scrape the pricing page at example.com and summarize the plans in a table."
+- "Search the web for the top 5 articles about MCP servers and list their key points."
+- "Use Ahrefs to find 20 keyword ideas for 'AI agents' with volume and difficulty, then check which sites rank for the top one."
+- "Compare the backlink profile and Domain Rating of example.com and competitor.com."
+- "Which of your models is cheapest for summarizing a 50-page PDF?"
+
+## This plugin vs. the AI/ML API MCP server
+
+| | This plugin | MCP server ([aimlapi/mcp](https://github.com/aimlapi/mcp)) |
+|---|---|---|
+| For | Hermes Agent | Claude Code, Gemini CLI, Qwen Code, Qoder, Cursor, Cline and other MCP clients |
+| Gives you | AI/ML API as a model provider, guided sign-up, live model picker, and optional setup of the MCP server | Models and the 3,000+ tools as MCP tools, over OAuth or an API key |
+| Install | `hermes plugins install aimlapi` | see the MCP repo |
+
+In Hermes you only need this plugin: it can add the MCP server for you.
+
+## Compatibility
+
+- Hermes Agent 0.22.0 or newer (0.23.3+ recommended).
+- Python standard library only; no extra packages.
+- Linux, macOS and WSL2, wherever Hermes runs.
+- CI runs `hermes plugins validate` against Hermes v0.22.5 and `main`.
+
+## Troubleshooting
+
+| Symptom | What to try |
+|---|---|
+| `aimlapi.com` is missing in `hermes model` | Run `hermes plugins list`; if it is disabled, run `hermes plugins enable aimlapi`, then restart Hermes. |
+| Authentication error or 401 | Check `AIMLAPI_API_KEY` in `~/.hermes/.env` and that the key is active at [aimlapi.com/app/keys](https://aimlapi.com/app/keys). |
+| Model not found | Pick the model again in `hermes model` (the list is loaded live), or check the id in the [model catalog](https://aimlapi.com/models). |
+| MCP tools do not appear | Run `hermes mcp list` and `hermes mcp test aimlapi`; confirm the `mcp_servers.aimlapi` block in `~/.hermes/config.yaml`. |
+| Something else | [Open an issue](https://github.com/aimlapi/hermes-provider-aimlapi/issues/new/choose) with your Hermes and plugin versions. Never paste your API key. |
 
 ## What the plugin sends where
 
@@ -172,6 +198,14 @@ Hermes Agent (latest release and `main`), runs
 `hermes plugins validate --install-deps aimlapi` and loads the plugin through
 real provider discovery (`tests/hermes_smoke.py`).
 
+
+## Links
+
+- [Hermes integration guide](https://docs.aimlapi.com/integrations/hermes) · [AI/ML API](https://aimlapi.com) · [Model catalog](https://aimlapi.com/models) · [Documentation](https://docs.aimlapi.com) · [Get an API key](https://aimlapi.com/app/keys)
+- [MCP server docs](https://docs.aimlapi.com/quickstart/mcp) · [MCP install manifests](https://github.com/aimlapi/mcp)
+- [Hermes Agent marketplace](https://hermes-agent.nousresearch.com/marketplace)
+- Support: help@aimlapi.com · [Report an issue](https://github.com/aimlapi/hermes-provider-aimlapi/issues/new/choose)
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE)
