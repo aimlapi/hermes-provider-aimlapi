@@ -50,7 +50,10 @@ assert entry["headers"]["Authorization"] == "Bearer ${AIMLAPI_API_KEY}", entry
 assert entry["trust"] == "untrusted", entry
 assert "auth" not in entry, entry
 
-from tools.mcp_tool_config import _load_mcp_config  # noqa: E402
+try:  # Hermes up to 0.23.x
+    from tools.mcp_tool_config import _load_mcp_config  # noqa: E402
+except ModuleNotFoundError:  # Hermes main moved the loader into tools/mcp/transport.py
+    from tools.mcp.transport import _load_mcp_config  # noqa: E402
 
 rendered = _load_mcp_config()["aimlapi"]
 assert str(rendered["headers"]["Authorization"]) == f"Bearer {KEY}", "reference did not resolve from .env"
