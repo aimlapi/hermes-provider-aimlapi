@@ -1,6 +1,9 @@
 name: aimlapi
 kind: model-provider
-version: 1.1.0
-description: aimlapi.com — 1000+ models behind one OpenAI-compatible API, with guided sign-up and an opt-in aimlapi.com MCP server in hermes model
+version: 1.1.1
+description: Official AI/ML API plugin for Hermes - 1,500+ models (GPT, Claude, Gemini, DeepSeek, Qwen, Grok) behind one OpenAI-compatible key, with guided sign-up and 3,000+ optional MCP tools for web search, page scraping, SEO data (Ahrefs, DataForSEO) and social data
 author: aimlapi.com
+license: MIT
+homepage: https://github.com/aimlapi/hermes-provider-aimlapi
+tags: [llm, models, model-provider, openai-compatible, mcp, web-search, web-scraping, seo, ahrefs, image-generation, video-generation, speech]
 requires_hermes: ">=0.22.0"
