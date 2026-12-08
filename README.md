@@ -14,6 +14,8 @@
 
 ![Demo: an SEO audit in Hermes Agent using AI/ML API tools](assets/demo.gif)
 
+<sub>Animated walkthrough, not a screen recording. Tool prices in it are examples: DataForSEO page checks have a fixed price, while Ahrefs tools are billed at Ahrefs' cost for each call.</sub>
+
 Official [AI/ML API](https://aimlapi.com) provider plugin for Hermes Agent, maintained by aimlapi.com. It adds `aimlapi` as a model provider over an OpenAI-compatible endpoint, so you can switch between GPT, Claude, Gemini, DeepSeek, Qwen, Grok, Kimi and more without changing keys or code, and with one extra step it gives your agent web search, page scraping and SEO tools through the AI/ML API MCP server. It touches no Hermes core files and has no dependencies beyond the Python standard library.
 
 ```bash
