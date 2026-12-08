@@ -1,14 +1,18 @@
 # AI/ML API for Hermes Agent
 
+![AI/ML API plugin for Hermes Agent: 10,000+ models and tools](assets/banner.jpg)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Hermes Plugin](https://img.shields.io/badge/Hermes-plugin-8A2BE2)](https://hermes-agent.nousresearch.com/marketplace)
 [![Latest release](https://img.shields.io/github/v/release/aimlapi/hermes-provider-aimlapi)](https://github.com/aimlapi/hermes-provider-aimlapi/releases/latest)
 [![CI](https://github.com/aimlapi/hermes-provider-aimlapi/actions/workflows/ci.yml/badge.svg)](https://github.com/aimlapi/hermes-provider-aimlapi/actions/workflows/ci.yml)
 [![Hermes >= 0.22.0](https://img.shields.io/badge/Hermes-%3E%3D%200.22.0-8A2BE2)](https://docs.aimlapi.com/integrations/hermes)
 [![Python](https://img.shields.io/badge/python-stdlib%20only-lightgrey)](#development)
-[![Models](https://img.shields.io/badge/models-1%2C500%2B-orange)](https://aimlapi.com/models)
+[![AI tools and models](https://img.shields.io/badge/AI%20tools%20%26%20models-10%2C000%2B-orange)](https://aimlapi.com/models)
 
-**One API key, 1,500+ AI models, and 3,000+ optional MCP tools for web search, page scraping, SEO data (Ahrefs, DataForSEO) and social data, all inside [Hermes Agent](https://hermes-agent.nousresearch.com).**
+**One API key and 10,000+ AI tools & models: GPT, Claude, Gemini and more, plus optional MCP tools for web search, page scraping, SEO data (Ahrefs, DataForSEO) and social data, all inside [Hermes Agent](https://hermes-agent.nousresearch.com).**
+
+![Demo: an SEO audit in Hermes Agent using AI/ML API tools](assets/demo.gif)
 
 Official [AI/ML API](https://aimlapi.com) provider plugin for Hermes Agent, maintained by aimlapi.com. It adds `aimlapi` as a model provider over an OpenAI-compatible endpoint, so you can switch between GPT, Claude, Gemini, DeepSeek, Qwen, Grok, Kimi and more without changing keys or code, and with one extra step it gives your agent web search, page scraping and SEO tools through the AI/ML API MCP server. It touches no Hermes core files and has no dependencies beyond the Python standard library.
 
@@ -19,10 +23,10 @@ hermes model    # pick aimlapi.com, paste your key from https://aimlapi.com/app/
 
 ## Why use it
 
-- **One key for everything.** 1,500+ chat, reasoning, vision, image, video, audio, embeddings and OCR models from OpenAI, Anthropic, Google, DeepSeek, Qwen, Moonshot, xAI and others, plus 3,000+ ready-made tools: web search, page scraping, SEO data (Ahrefs, DataForSEO), social media data, company data and maps.
+- **One key for everything.** 10,000+ AI tools & models: chat, reasoning, vision, image, video, audio, embeddings and OCR models from OpenAI, Anthropic, Google, DeepSeek, Qwen, Moonshot, xAI and others, plus ready-made tools: web search, page scraping, SEO data (Ahrefs, DataForSEO), social media data, company data and maps.
 - **Guided setup in `hermes model`.** Paste a key, or create an account and top up from the same step (payment opens on the aimlapi.com / Stripe checkout page in your browser).
 - **Always-current model list.** The picker reads the live catalog and shows tool-capable chat models, with a curated fallback if the API is unreachable.
-- **3,000+ optional MCP tools (off by default).** Web search, page scraping and content extraction, SEO data (Ahrefs keyword research, backlinks and Domain Rating; DataForSEO backlinks and on-page checks), social media data, company data and maps, through the AI/ML API Toolbox.
+- **Optional MCP tools (off by default).** Web search, page scraping and content extraction, SEO data (Ahrefs keyword research, backlinks and Domain Rating; DataForSEO backlinks and on-page checks), social media data, company data and maps, through the AI/ML API Toolbox.
 - **Safe by default.** No shell commands, no background processes, no self-update. You only pay for tool runs (searching and inspecting tools is free), and billed MCP calls ask before they run.
 
 ## Install
@@ -75,7 +79,7 @@ hermes --provider aimlapi --model anthropic/claude-sonnet-5
 | Video (200+) | Text-to-video, image-to-video | Via MCP tools |
 | Audio (75+) | Text-to-speech, speech-to-text, music | Via MCP tools |
 | Embeddings and OCR | Search, RAG, document reading | Via MCP tools |
-| Agent Tools (3,000+) | Web search, page scraping, SEO data (Ahrefs, DataForSEO), social data, company data, maps | Via MCP tools |
+| Agent Tools | Web search, page scraping, SEO data (Ahrefs, DataForSEO), social data, company data, maps | Via MCP tools |
 
 Counts are from the live catalog as of December 2026 and grow over time. Full list: [aimlapi.com/models](https://aimlapi.com/models).
 
@@ -127,7 +131,7 @@ Free tools: `ping`, `account_balance`, `account_usage`, `models_list`, `models_s
 | | This plugin | MCP server ([aimlapi/mcp](https://github.com/aimlapi/mcp)) |
 |---|---|---|
 | For | Hermes Agent | Claude Code, Gemini CLI, Qwen Code, Qoder, Cursor, Cline and other MCP clients |
-| Gives you | AI/ML API as a model provider, guided sign-up, live model picker, and optional setup of the MCP server | Models and the 3,000+ tools as MCP tools, over OAuth or an API key |
+| Gives you | AI/ML API as a model provider, guided sign-up, live model picker, and optional setup of the MCP server | Models and Agent Tools as MCP tools, over OAuth or an API key |
 | Install | `hermes plugins install aimlapi` | see the MCP repo |
 
 In Hermes you only need this plugin: it can add the MCP server for you.

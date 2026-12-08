@@ -7,7 +7,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ### Changed
 - Rewrote the README: new introduction, install and quick start first, model and MCP tool overview, example prompts.
-- Updated the plugin description to match the current catalog (1,500+ models plus optional MCP tools).
+- Updated the plugin description to match the current catalog (10,000+ AI tools & models, optional MCP tools).
+- Added a banner and a demo to the README.
 
 ### Added
 - CHANGELOG, CONTRIBUTING, SECURITY, CODEOWNERS, issue and pull request templates.
