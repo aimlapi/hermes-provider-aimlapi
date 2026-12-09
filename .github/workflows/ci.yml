@@ -18,7 +18,7 @@ jobs:
       matrix:
         python-version: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -37,7 +37,7 @@ jobs:
         ref: [v0.22.5, main]
     steps:
       - name: Check out Hermes Agent
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: NousResearch/hermes-agent
           ref: ${{ matrix.ref }}
@@ -46,7 +46,7 @@ jobs:
           filter: blob:none
           persist-credentials: false
       - name: Check out the plugin
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           path: _plugin
           persist-credentials: false
